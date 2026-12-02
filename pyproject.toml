@@ -1,0 +1,30 @@
+[project]
+name = "agente-de-voz"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Pablo Lemos", email = "plemosc480@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+    "google-genai>=3.6.1",
+    "httpx>=0.28.1",
+    "livekit-agents[elevenlabs,groq]~=1.8",
+    "openai>=3.60.0",
+    "pydantic-settings>=2.16.3",
+    "sqlmodel>=0.0.50",
+]
+
+[project.scripts]
+agente-de-voz = "agente_de_voz:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
