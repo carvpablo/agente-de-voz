@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: agente-de-voz-api
+    plan: free
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: uv run --no-sync python -m uvicorn main:app --app-dir app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_API_URL
+        sync: false
+      - key: NODE_API_TOKEN
+        sync: false
+      - key: DEFAULT_CLIENT_ID
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
