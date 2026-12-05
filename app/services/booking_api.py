@@ -117,3 +117,13 @@ async def create_appointment(
         "startAt": start_at,
     }
     return await _post(client, "/appointments", payload=payload, auth_header=auth_header)
+
+
+async def save_livekit_session(
+    client: httpx.AsyncClient,
+    payload: dict,
+    auth_header: str | None = None,
+):
+    return await _post(
+        client, "/livekit/sessions", payload=payload, auth_header=auth_header
+    )

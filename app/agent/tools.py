@@ -397,6 +397,8 @@ async def execute_tool_call(
                 start_at=booking.start_at,
                 auth_header=auth_header,
             )
+            if isinstance(created, dict) and isinstance(created.get("id"), str):
+                session.last_appointment_id = created["id"]
             session.booking = BookingState(client_id=booking.client_id)
             return created
         except SlotUnavailableError:
